@@ -5,7 +5,7 @@
 
 A configuration file describes parameters needed to run an application from the [command line](command_line_basics_unix "wikilink").
 The configuration file provides the application with the same information that would be collected by the graphical user interface.
-You can also run the application on the configuration file through the [[API]].
+You can also run the application on the configuration file through the [API](server_API_pages "wikilink").
 
 *TODO: Add appropriate link to running application through GUI, once available in user documentation.*
 
