@@ -15,7 +15,7 @@ This section describes basic command-line interactions with OpenEIS, under a Uni
 ## Activating the virtual environment
 
 OpenEIS generally should be run through a virtual environment.
-See the [installation guide](install_guide_unix.md#createVirtualEnv "wikilink") for details on creating a virtual environment.
+See the [installation guide](install_guide_unix#createVirtualEnv "wikilink") for details on creating a virtual environment.
 
 To activate the virtual environment from subdirectory `env`:
 
@@ -30,7 +30,7 @@ A more rigorous way to verify that the virtual environment is running is to chec
     openeis_root/env/bin/python
 
 where `openeis_root` is the root directory that contains the OpenEIS project files.
-If `python` does not refer to the executable in the virtual environment, try removing the `env` directory and creating a new virtual environment, as described in the [installation guide](install_guide_unix.md#createVirtualEnv "wikilink").
+If `python` does not refer to the executable in the virtual environment, try removing the `env` directory and creating a new virtual environment, as described in the [installation guide](install_guide_unix#createVirtualEnv "wikilink").
 
 
 <a name="startServer"/>
