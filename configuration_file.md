@@ -51,7 +51,7 @@ The `[global settings]` section includes:
   The sensor map to use from the database.
 
 The `dataset_id` and `sensormap_id` are numbered starting from 1.
-To inspect the current database for valid entries, use the [server API](server_api_pages.md "wikilink").
+To inspect the current database for valid entries, use the [server API](server_api_pages "wikilink").
 
 
 <a name="secApplicationConfig"/>

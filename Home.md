@@ -1,1 +1,1 @@
-Welcome to the openeis wiki!
+Welcome to the OpenEIS wiki!
