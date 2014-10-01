@@ -3,9 +3,9 @@
 
 ## Introduction
 
-A configuration file describes parameters needed to run an application from the [command line](command_line_basics_unix.md).
+A configuration file describes parameters needed to run an application from the [[command line]].
 The configuration file provides the application with the same information that would be collected by the graphical user interface.
-You can also run the application on the configuration file through the [API](server_api_pages.md).
+You can also run the application on the configuration file through the [[API]].
 
 *TODO: Add appropriate link to running application through GUI, once available in user documentation.*
 
