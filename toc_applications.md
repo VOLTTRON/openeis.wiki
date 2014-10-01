@@ -1,0 +1,24 @@
+# OpenEIS Application Documentation
+
+
+The application documentation provides information on selected applications that ship with OpenEIS.
+These include:
+
++ *TODO: Fill in links as pages available*
++ Visualization methods
+    + Time series load profile
+    + Heat map
+    + Energy signature plot
+    + Load duration curve
+    + Longitudinal benchmarking
++ Statistical methods
+    + Weather sensitivity
+    + Base-to-peak load ratio
+    + Load variability
+    + Cross-sectional benchmarking
+    + Other summary statistics
+    + Temperature-time-of-week baseline
++ Building diagnostics
+    + Whole-building energy anomaly detection
+    + Outside-air economizer fault detection and diagnostics
+    + "Sensor suitcase" diagnostic suite
