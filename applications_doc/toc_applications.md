@@ -9,7 +9,7 @@ These include:
     + Time series load profile
     + [Heat map](app_heat_map "wikilink")
     + Energy signature plot
-    + Load duration curve
+    + [Load duration curve](app_load_duration "wikilink")
     + Longitudinal benchmarking
 + Statistical methods
     + Weather sensitivity
