@@ -5,7 +5,7 @@ The developer documentation contains information for OpenEIS application develop
 It includes:
 
 + Installation guide
-    + [Unix environments](install_guide_unix "wikilink")
+    + [Unix environments](developer_doc/install_guide_unix "wikilink")
     + *TODO: Need a Windows version*
 + Command line basics
     + [Unix environments](command_line_basics_unix "wikilink")
