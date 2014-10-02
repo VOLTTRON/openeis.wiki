@@ -46,7 +46,7 @@ The virtual environment will include Python's package manager, `pip`, as well as
 Django is the web framework used in OpenEIS.
 It provides a development server to work on, and an easy database to work with.
 
-Next [activate the virtual environment](../command_line_basics_unix#activateVirtualEnv "wikilink"):
+Next [activate the virtual environment](command_line_basics_unix#activateVirtualEnv "wikilink"):
 
     > source  env/bin/activate
 
