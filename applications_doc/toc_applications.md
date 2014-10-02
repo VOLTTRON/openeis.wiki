@@ -7,7 +7,7 @@ These include:
 + *TODO: Fill in links as pages available*
 + Visualization methods
     + Time series load profile
-    + Heat map
+    + [Heat map](app_heat_map "wikilink")
     + Energy signature plot
     + Load duration curve
     + Longitudinal benchmarking

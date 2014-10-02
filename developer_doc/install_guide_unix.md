@@ -1,9 +1,6 @@
 # OpenEIS Installation Guide (Unix)
 
 
-## In a subdir
-
-
 ## Introduction
 
 This section describes how to install OpenEIS, under a Unix-like shell:
