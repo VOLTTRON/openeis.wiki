@@ -22,7 +22,7 @@ A score of 50 indicates average energy performance."
 
 + Get inputs:
     + `times`, vector of date-times (typically a time-specific format).
-    + `loads`, vector of power data recorded at `times` [kWh] (float).
+    + `loads`, vector of power data recorded at `times` \[kWh\] (float).
     + `natgas`, vector of natural gas data recorded at `times` [kBtu] (float).
     + `areaFt2`, floor area of building [ft^2] (float).
     + `zipcode`, 5-digit postal code of building (integer).
