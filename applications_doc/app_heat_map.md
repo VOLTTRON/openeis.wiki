@@ -8,8 +8,13 @@ A heat map shows electricity use by time-of-day, across many days.
 This shows the extent of daily, weekly, and seasonal load profiles.
 
 
-## Pseudo-code
+## Pseudo-code: Heat map
 
+
+Sample explanatory text:
+"Horizontal banding indicates shut off during periodic days (e.g. weekends).
+Vertical banding indicates consistent daily scheduling of usage.
+Unusual or unexplainable 'hot spots' may indicate poor equipment control."
 
 **Program plotHeatMap**
 

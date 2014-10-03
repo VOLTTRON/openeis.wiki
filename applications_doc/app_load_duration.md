@@ -8,14 +8,13 @@ A load duration curve shows the number of hours, or the percentage of time, over
 If the curve is steep on the left side of the plot, it indicates that the highest loads are present only a small fraction of the time.
 
 
-*TODO: Text above is for phase 1.
-Phase 2 reverses this, showing number of hours above a given level.
-Decide which to do.
-Note have to adjust pseudo-code if stick with current phase 2 implementation.*
+## Pseudo-code: Load duration
 
 
-## Pseudo-code
-
+Sample explanatory text:
+"The highest loads ideally should occur a small fraction of the time.
+If the building is near its peak load for a significant portion of the time, the HVAC equipment could be undersized, or there could be systems that are running more than necessary.
+If the load is near peak for only a short duration of time there may be an opportunity to reduce peak demand charges."
 
 **Program plotLoadDuration**
 

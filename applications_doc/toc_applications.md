@@ -15,8 +15,8 @@ These include:
     + Weather sensitivity
     + Base-to-peak load ratio
     + Load variability
-    + Cross-sectional benchmarking
-    + Other summary statistics
+    + [Cross-sectional benchmarking](app_cross_sectional_BM "wikilink")
+    + [Daily summary](app_daily_summary "wikilink") statistics
     + Temperature-time-of-week baseline
 + Building diagnostics
     + Whole-building energy anomaly detection
