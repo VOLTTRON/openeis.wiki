@@ -86,7 +86,7 @@ In commercial buildings, these include ventilation, hallway lighting, computers,
 
 + Get inputs:
     + `loads`, vector of power data recorded at `times` (float).
-    + `areaFt2`, floor area of corresponding space [ft^2] (float).
+    + `areaFt2`, floor area of corresponding space \[ft^2\] (float).
 + Calculate statistics:
     + Set `loadMax` to the maximum value in `loads`.
     + Set `loadMaxIntensity` to `loadMax` / `areaFt2`.
