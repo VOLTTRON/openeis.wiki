@@ -8,13 +8,11 @@ These include:
 + Visualization methods
     + Time series load profile
     + [Heat map](app_heat_map "wikilink")
-    + Energy signature plot
+    + [Energy signature](app_energy_signature "wikilink") plot
     + [Load duration curve](app_load_duration "wikilink")
-    + Longitudinal benchmarking
+    + [Longitudinal benchmarking](app_longitudinal_BM "wikilink")
 + Statistical methods
-    + Weather sensitivity
-    + Base-to-peak load ratio
-    + Load variability
+    + [Weather sensitivity](utility_weather_sensitivity "wikilink")
     + [Cross-sectional benchmarking](app_cross_sectional_BM "wikilink")
     + [Daily summary](app_daily_summary "wikilink") statistics
     + Temperature-time-of-week baseline
