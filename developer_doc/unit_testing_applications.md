@@ -19,8 +19,112 @@ The expected output from each test can then include checking that the applicatio
 In this document, the term _unit test_ generally refers to a single run of the application.
 The term _application-level test_ refers to the collection of unit tests for the application.
 
+Contents:
++ Running existing tests:
+    + [Running](#runExisting "wikilink") existing tests
+    + [Interpreting](#interpretOutput "wikilink") test output
++ Creating a unit test:
+    + [Overview](#createOverview "wikilink") of creating a unit test
+    + Application-level [test directory](#appDirectory "wikilink")
+    + [Input data](#inputData "wikilink")
+    + [Expected output](#expectedOutput "wikilink")
+    + Set up a [database](#createDatabase "wikilink")
+    + Save the database as a [fixture](#saveDbToFixture "wikilink")
+    + [Restoring](#restoreDbFromFixture "wikilink") a database from a fixture
+    + [Writing](#writeTest "wikilink") a unit test
+    + Testing [applications](#testApp "wikilink")
+    + Testing for [exceptions](#testExceptions "wikilink")
+    + [Utilities](#testUtilities "wikilink")
+    + Testing [application utilities](#testAppUtilities "wikilink")
 
-## Overview
+*TODO: Consider adding a separate section on conventional directory structure.*
+
+
+<a name="runExisting"/>
+## Running existing tests
+
+In order to run an existing test, call:
+
+    > py.test  your_test_file.py
+
+*TODO: Does this have to be run from a particular directory?*
+
+*TODO: Make sure note that to run automatically, tests must start with `test`.
+Are there any other rules have to know?*
+
+*TODO: If you create your own file, how do you get it to run as part of an automated test suite?
+Does Django/OpenEIS "know" to run any .py file it finds in a certain directory?
+Do we even know for sure that the tests run automatically at some point on PNL's servers?
+Right now, the only time I (DML) know for sure the tests run is if I kick them off explicitly using `openeis test ...`*
+
+*TODO: Add how to run all tests automatically.*
+
+
+<a name="interpretOutput"/>
+## Interpreting test output
+
+Output from a successful test resembles the following:
+
+    py.test applications/utest_applications/test_applications.py
+    Creating test database for alias 'default'...
+    ...................................
+    ----------------------------------------------------------------------
+    Ran 35 tests in 17.930s
+
+    OK
+    Destroying test database for alias 'default'...
+
+
+Each dot represents a single unit test.
+In addition to dots, and `F` or `E` may appear:
+
++ A dot represents a unit test that passed.
++ `F` stands for "Failed".
++ `E` stands for "Error".
+
+An example of an error is as follows:
+
+    py.test applications/utest_applications/test_applications.py --verbosity=1
+    Creating test database for alias 'default'...
+    .............................E.....
+    ======================================================================
+    ERROR: test_rank_basic (test_applications.TestSpearmanRank)
+    ----------------------------------------------------------------------
+    Traceback (most recent call last):
+      File "/openeis/openeis/applications/utest_applications/test_applications.py", line 352, in test_rank_basic
+        raise Exception
+    Exception
+    ----------------------------------------------------------------------
+    Ran 35 tests in 18.931s
+
+    FAILED (errors=1)
+    Destroying test database for alias 'default'...
+
+If there was an error, the traceback can indicate what went wrong:
+
+    py.test applications/utest_applications/test_applications.py --verbosity=1
+    Creating test database for alias 'default'...
+    .......................F............
+    ======================================================================
+    FAIL: example_test (test_applications.TestSpearmanRank)
+    ----------------------------------------------------------------------
+    Traceback (most recent call last):
+      File "/openeis/openeis/applications/utest_applications/test_applications.py", line 348, in example_test
+        self.assertTrue(False)
+    AssertionError: False is not true
+    ----------------------------------------------------------------------
+    Ran 36 tests in 21.822s
+
+    FAILED (failures=1)
+    Destroying test database for alias 'default'...
+
+Similar to the error, `nose` will give a traceback to the failure, which test failed, and how many tests failed.
+*TODO: Commit message on changeset 667509f5d1931c71364fc0b80368e3ea0101aa59 states that `nose` has been replaced by `py.test`.
+How does this affect not only the statement above, but the entirety of this document?*
+
+
+<a name="createOverview"/>
+## Overview of creating a unit test
 
 The following steps create a unit test:
 
@@ -57,6 +161,7 @@ As a result, unit tests should not depend on each other.
 Furthermore, the individual unit tests execute in no particular order.
 
 
+<a name="appDirectory"/>
 ## Application-level test directory
 
 The application-level test directory stores the unit test files for a particular application.
@@ -76,6 +181,7 @@ For an application called `app_name`, the suggested test subdirectory is
     openeis_root/openeis/applications/utest_applications/app_name
 
 
+<a name="inputData"/>
 ## Input data
 
 Create a file that contains sample data for the application.
@@ -105,6 +211,7 @@ However, it must include a column of datetime information.
 Save the data as a comma-separated-value (CSV) file.
 
 
+<a name="expectedOutput"/>
 ## Expected output
 
 After creating the input data, create one or more files containing the expected output from the application.
@@ -129,7 +236,8 @@ Load Variability           | 0
 Peak Load Benchmark        | 2.3333333
 
 
-## Set up database in OpenEIS
+<a name="createDatabase"/>
+## Set up a database
 
 This step creates a database that contains the input data file.
 
@@ -151,6 +259,7 @@ Next, run OpenEIS and set up the database as it should exist for testing the app
 *TODO: When available, add hyperlink to user-oriented documentation of setting up the data.*
 
 
+<a name="saveDbToFixture"/>
 ## Save the database as a fixture
 
 To store the test database, save it as a "fixture":
@@ -178,6 +287,7 @@ This is likely to cause problems.
 Note `format-fixture-file.py` is in the `utest_applications` subdirectory.
 
 
+<a name="restoreDbFromFixture"/>
 ## Restoring a database from a fixture
 
 It may be useful to reload a fixture, in order to reset the database to an earlier state.
@@ -195,6 +305,7 @@ If you wish to run a test on multiple fixtures, you must be cautious for this re
 The ids on different projects will map to different things and thus cause problems.
 
 
+<a name="writeTest"/>
 ## Writing a unit test
 
 For each test file, you should create a new class called `TestSomething` and it should extend `AppTestBase`.
@@ -206,7 +317,10 @@ It holds all of the functions and utilities needed to run the tests.
 You may wish to read the documentation for existing functions to see if they are of any use to you.
 
 
+<a name="testApp"/>
 ## Testing applications
+
+*TODO: Heading could be more explicit.*
 
 Each test should have a [configuration file](configuration_file "wikilink").
 When writing tests, you may add to the existing `test_applications.py`, which is our own file that contains all the tests, or create your own file.
@@ -310,6 +424,7 @@ A result of calling `run_it` is the output from running the application, which i
 If you do not wish to see the output, set the `clean_up` to "True".
 
 
+<a name="testExceptions"/>
 ## Testing for exceptions
 
 If you want to test to make sure your application throws an exception under whatever conditions, do the following:
@@ -329,10 +444,16 @@ Use the self.assertRaises function to assert that it raises an exception.
 The first argument is what kind of Exception you need it to throw, the second argument is self.run\_application (in utilities), and the third is the configuration file you wish to pass into the application.
 This will call the application and assert that it throws a certain exception.
 
+
+<a name="testUtilities"/>
 ## Utilities
 
 If there are any utilities or external functions that you need for your tests, put them in `testing_utils.py`, located in `applications/utils/`.
 
+*TODO: This section and the next one need more distinction in titles.*
+
+
+<a name="testAppUtilities"/>
 ## Testing application utilities
 
 If you wish to test utilities that you have created for your application, use the following import.
@@ -362,80 +483,3 @@ In this code snippet, we are comparing the ranking algorithm.
 and `exp_ranks` refers to what we expect to be the result.
 We then compare the two arrays with `nearly_same`, and if they are not nearly the same then the test will fail.
 You can look at the documentation for `nearly_same` in AppTestBase.py.
-
-
-## Running a test
-
-In order to run the test, call:
-
-    > py.test applications/utest_applications/your_test_file.py
-
-*TODO: If you create your own file, how do you get it to run as part of an automated test suite?
-Does Django/OpenEIS "know" to run any .py file it finds in a certain directory?
-Do we even know for sure that the tests run automatically at some point on PNL's servers?
-Right now, the only time I (DML) know for sure the tests run is if I kick them off explicitly using `openeis test ...`*
-
-
-## Interpreting test output
-
-Output from a successful test resembles the following:
-
-    py.test applications/utest_applications/test_applications.py
-    Creating test database for alias 'default'...
-    ...................................
-    ----------------------------------------------------------------------
-    Ran 35 tests in 17.930s
-
-    OK
-    Destroying test database for alias 'default'...
-
-
-Each dot represents a single unit test.
-In addition to dots, and `F` or `E` may appear:
-
-+ A dot represents a unit test that passed.
-+ `F` stands for "Failed".
-+ `E` stands for "Error".
-
-An example of an error is as follows:
-
-    py.test applications/utest_applications/test_applications.py --verbosity=1
-    Creating test database for alias 'default'...
-    .............................E.....
-    ======================================================================
-    ERROR: test_rank_basic (test_applications.TestSpearmanRank)
-    ----------------------------------------------------------------------
-    Traceback (most recent call last):
-      File "/openeis/openeis/applications/utest_applications/test_applications.py", line 352, in test_rank_basic
-        raise Exception
-    Exception
-    ----------------------------------------------------------------------
-    Ran 35 tests in 18.931s
-
-    FAILED (errors=1)
-    Destroying test database for alias 'default'...
-
-If there was an error, you can look at the traceback to see what went wrong.
-The output will tell you how many errors there were and which test failed.
-
-If a test failed, it will look like:
-
-    py.test applications/utest_applications/test_applications.py --verbosity=1
-    Creating test database for alias 'default'...
-    .......................F............
-    ======================================================================
-    FAIL: example_test (test_applications.TestSpearmanRank)
-    ----------------------------------------------------------------------
-    Traceback (most recent call last):
-      File "/openeis/openeis/applications/utest_applications/test_applications.py", line 348, in example_test
-        self.assertTrue(False)
-    AssertionError: False is not true
-    ----------------------------------------------------------------------
-    Ran 36 tests in 21.822s
-
-    FAILED (failures=1)
-    Destroying test database for alias 'default'...
-
-Similar to the error, `nose` will give a traceback to the failure, which test failed, and how many tests failed.
-*TODO: Commit message on changeset 667509f5d1931c71364fc0b80368e3ea0101aa59 states that `nose` has been replaced by `py.test`.
-How does this affect not only the statement above, but the entirety of this document?*
