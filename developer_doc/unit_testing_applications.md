@@ -27,10 +27,10 @@ Contents:
     + [Overview](#createOverview "wikilink") of creating a unit test
     + Application-level [test directory](#appDirectory "wikilink")
     + [Input data](#inputData "wikilink")
-    + [Expected output](#expectedOutput "wikilink")
     + Set up a [database](#createDatabase "wikilink")
     + Save the database as a [fixture](#saveDbToFixture "wikilink")
     + [Restoring](#restoreDbFromFixture "wikilink") a database from a fixture
+    + [Expected output](#expectedOutput "wikilink")
     + [Writing](#writeTest "wikilink") a unit test
     + Testing [applications](#testApp "wikilink")
     + Testing for [exceptions](#testExceptions "wikilink")
@@ -129,19 +129,19 @@ How does this affect not only the statement above, but the entirety of this docu
 The following steps create a unit test:
 
 + Set up the inputs.
-    + Create an input data file.
-    + Import the input file to a database.
-    + Save the database as a fixture.
-+ Create the corresponding expected output file.
-+ Place the files in an application-level test directory.
+    + Create an [input data file](#inputData "wikilink").
+    + Import the input file to a [database](#createDatabase "wikilink").
+    + Save the database as a [fixture](#saveDbToFixture "wikilink").
++ Create the corresponding [expected output](#expectedOutput "wikilink") file.
++ Place the files in an [application-level test directory](#appDirectory "wikilink").
 
 An input file is uploaded to the database and thus may have many different sensor maps derived from it.
 As a result, you may use an input file to test many different types of input.
 Each column is allowed to have different data that you may test on.
-Also, it is possible for sensormaps and datasets to derive from multiple input files.
-So if you only had "temperature" in one file and "loads" in another, you may make single sensor map out of the two files.
-The input files, sensor maps, datasets are all stored on the database.
 
+It is possible for a single database (including both sensormaps and datasets) to derive from multiple input files.
+For example, if you only had "temperature" in one file, and "loads" in another, you may make single sensor map out of the two files.
+The input files, sensor maps, datasets are all stored on the database.
 
 These files can be put into what Django calls "fixtures", which are JSON files that hold the everything that has been put into the database.
 Django uses fixtures to install whatever you had on the database to test on.
@@ -153,9 +153,16 @@ For more on that, please refer to the _Restoring a database from a fixture_ sect
 After creating a unit test:
 
 + The test may be run individually, e.g., as part of the application development.
+  *TODO: Not sure this is true.
+  Can have multiple unit tests for a single application, and know how to run just that application's tests.
+  But not clear how to run a single unit test for one application.
+  In the bigger picture, maybe these bullets don't really belong here at all.
+  And whereever they belong, should hyperlink to the appropriate part of the documentation.*
 + The test may be run as part of an application-level automated test suite.
 
 The unit tests use [Django's testing framework](https://docs.djangoproject.com/en/1.6/topics/testing/).
+*TODO: Is that true?
+Thought things switched to `py.test`.*
 When run as part of a larger suite of tests, Django creates an isolated environment for each unit test.
 As a result, unit tests should not depend on each other.
 Furthermore, the individual unit tests execute in no particular order.
@@ -211,41 +218,17 @@ However, it must include a column of datetime information.
 Save the data as a comma-separated-value (CSV) file.
 
 
-<a name="expectedOutput"/>
-## Expected output
-
-After creating the input data, create one or more files containing the expected output from the application.
-Each unit test needs its own file of expected output.
-That is, if a single input file contains data for multiple unit tests, each of those tests needs its own expected output file.
-If an application will output more than one file, there needs to be respective expected output files.
-
-The file name should follow the pattern `app_name_test_name.ref.csv`.
-The `.ref` suffix separates regular output from expected, or _reference_, output.
-
-For example, the expected output for running Daily Summary on the `floats` column of data given above is (square footage was set to 3000 square feet):
-
-Metric                     | value
-:--------------------------|:----------
-Load Max Intensity         | 0.00233333
-Load Min Intensity         | 0.00233333
-Daily Load 95th Percentile | 7
-Daily Load 5th Percentile  | 7
-Daily Load Ratio           | 1
-Daily Load Range           | 0
-Load Variability           | 0
-Peak Load Benchmark        | 2.3333333
-
-
 <a name="createDatabase"/>
 ## Set up a database
 
-This step creates a database that contains the input data file.
+This step creates a database that contains the input data.
 
-This database will be serialized to a fixture file, so it should be kept as small as possible (i.e, to include only the data needed for the unit tests it will support).
-Therefore the existing database should be replaced, rather than simply added to.
+This database will be serialized to a fixture file, so it should be kept as small as possible (i.e, it should include only the data needed for the unit tests it will support).
 
-Since this step will destroy the existing database, it may be desirable to store its contents for recovery after setting up the test.
-To do this, activate the virtual environment, if necessary, then:
+To keep the fixture file small, the existing database (if any) should be replaced, rather than simply added to.
+This step will destroy the existing database.
+Therefore it may be desirable to store the current contents for later recovery.
+To do this, [activate the virtual environment](command_line_basics_unix#activateVirtualEnv "wikilink"), if necessary, then:
 
     > openeis  dumpdata  >  saved_database.json
 
@@ -253,10 +236,16 @@ Now clear the existing database:
 
     > openeis  flush
 
-If you wish to create another database, you must create a new super user each time.
+The system will [create a new database](install_guide_unix#createDatabase "wikilink").
+This inlcudes prompting for a new superuser and password.
+*TODO: Is it OK to re-use old superuser name, that was just "flushed"?
+Or will this cause problems farther down the road?*
 
 Next, run OpenEIS and set up the database as it should exist for testing the application.
 *TODO: When available, add hyperlink to user-oriented documentation of setting up the data.*
+
+*TODO: Mention how to add more than one unit test worth of inputs.
+That is, if application-level testing requires multiple unit tests, need to make explicit that all tests will use a single fixture, but that fixture may contain multiple datasets.*
 
 
 <a name="saveDbToFixture"/>
@@ -303,6 +292,31 @@ Otherwise you may get an error from the same project ids or sensor map ids mappi
 
 If you wish to run a test on multiple fixtures, you must be cautious for this reason.
 The ids on different projects will map to different things and thus cause problems.
+
+
+<a name="expectedOutput"/>
+## Expected output
+
+After creating the input data, create one or more files containing the expected output from the application.
+Each unit test needs its own file of expected output.
+That is, if a single input file contains data for multiple unit tests, each of those tests needs its own expected output file.
+If an application will output more than one file, there needs to be respective expected output files.
+
+The file name should follow the pattern `app_name_test_name.ref.csv`.
+The `.ref` suffix separates regular output from expected, or _reference_, output.
+
+For example, the expected output for running Daily Summary on the `floats` column of data given above is (square footage was set to 3000 square feet):
+
+Metric                     | value
+:--------------------------|:----------
+Load Max Intensity         | 0.00233333
+Load Min Intensity         | 0.00233333
+Daily Load 95th Percentile | 7
+Daily Load 5th Percentile  | 7
+Daily Load Ratio           | 1
+Daily Load Range           | 0
+Load Variability           | 0
+Peak Load Benchmark        | 2.3333333
 
 
 <a name="writeTest"/>
