@@ -59,6 +59,14 @@ Right now, the only time I (DML) know for sure the tests run is if I kick them o
 
 *TODO: Add how to run all tests automatically.*
 
+*TODO: Add py.test [switches](http://pytest.org/latest/usage.html).
+Note `-x` to stop after one failure.
+Note `--tb=short` to show shorter tracebacks.
+Note `-l` to show local variables in tracebacks.*
+
+*TODO: Add py.test [stdout capture](http://pytest.org/latest/capture.html).
+Note `-s` to disable capturing of `stdout` and `stderr`.*
+
 
 <a name="interpretOutput"/>
 ## Interpreting test output
@@ -81,6 +89,10 @@ In addition to dots, and `F` or `E` may appear:
 + A dot represents a unit test that passed.
 + `F` stands for "Failed".
 + `E` stands for "Error".
+
+*TODO: Mention that order of errors, or specific errors flagged, can vary from run to run.
+Results read into dictionaries, and order in which process dictionary is random.
+So if a single unit test has multiple errors, which one causes the test to fail may vary, even for back-to-back runs of the test.*
 
 An example of an error is as follows:
 
@@ -268,12 +280,12 @@ Second, it makes changes to the file easier to identify using line-oriented `dif
 
 To format the fixture file:
 
-    > python  format-fixture-file.py  <original-file-name>  >  <new-file-name>
+    > python  format_fixture_file.py  <original-file-name>  >  <new-file-name>
 
 Please avoid the mistake of trying to direct the output to a file with the same name as the original.
 This is likely to cause problems.
 
-Note `format-fixture-file.py` is in the `utest_applications` subdirectory.
+Note `format_fixture_file.py` is in the `utest_applications` subdirectory.
 
 
 <a name="restoreDbFromFixture"/>

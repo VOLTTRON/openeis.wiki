@@ -13,4 +13,4 @@ It includes:
 + Testing help
     + Overview of the [server API](server_api_pages "wikilink")
     + [Configuration files](configuration_file "wikilink")
-    + Guide to writing [unit tests](unit_testing_applications "wikilink")
+    + Guide to [unit tests](unit_testing_applications "wikilink")
