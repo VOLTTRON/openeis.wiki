@@ -18,12 +18,19 @@ This diagnostic suite includes a variety of analytics:
 <a name="economizer"/>
 ## Pseudo-code: Economizer
 
+This Economizer algorithm checks if the economizer is being used when the roof top unit (RTU) has the potential to be be economizing. 
+Air side economizers take cooler air from outside to cool the air indoors. Optimal usage of the air side economizer is called "free cooling". 
+This happens when the outside air is sufficiently cool and dry enough to be used for indoor cooling, consequently leading to no additional conditioning. 
+In addition to free cooling, there is evidence of indoor air quality improvement by using an economizer.
 
-Sample explanatory text for `aveTodVar`:
-"This metric is used to understand regularity of operations, and the likelihood of consistency in the building's demand responsiveness.
-It gives a coefficient of variation that ranges from 0 to 1.
-This coefficient can be interpreted based on rules of thumb.
-For example, variability above 0.15 is generally considered high for commercial buildings."
+The economizer should be used when the outside air temperature (OAT) is less than or equal to 65◦F and the diffuser air temperature (DAT) is less than 70 degrees F. 
+The RTU is considered to be ”economizing” if the unit is in ventilation mode and the zone is being cooled– that is DAT is less than 70 degrees F. 
+If it is not being used under these conditions, the building is losing potential "free cooling." 
+Savings due to proper use of economizer operations are about 10%.
+
+Savings are calculated as follows: Percentage of energy due to heating and cooling * 10% * total energy use
+
+Percentage of energy going towards cooling is determined by values in the U.S. Energy Information Administration’s (EIA) Commercial Buildings and Energy Consumption Survey (CBECS).
 
 **Program economizer**
 
