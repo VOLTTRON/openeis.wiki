@@ -35,22 +35,32 @@ Percentage of energy going towards cooling is determined by values in the U.S. E
 **Program economizer**
 
 + Get inputs:
-    + `times`, vector of date-times (typically a time-specific format).
-    + `loads`, vector of power data recorded at `times` (float).
+    + `DAT`, 2-D array with date-time and discharge air temperature data (float)
+    + `OAT`, 2-D array with date-time and outdoor air temperature data (float)
+    + `HVACstat`, 2-D array with date-time and HVAC status data
+        + HVAC: 0 - off 1 - fan 2 - compressor
+    + `ele_cost`, electricity cost (float)
+    + `area`, area of the building (float)
+
 + Assume:
-    + `times` are hourly observations.
-      That is, each day has 24 observations.
-      If the original data were recorded at finer granularity, then the `loads` represent the average power for the hour in question.
-+ Find the load variability for each unique `timeOfDay` in `times`:
-    + Set `todLoads` to those entries from `loads` that were recorded at one unique `timeOfDay` from `times`.
-    + Set `todCt` to the number of observations in `todLoads`.
-    + Set `todAve` to the average of `todLoads`.
-    + Set `todSumSqDev` to the sum of the squares of the differences between `todLoads` and `todAve`.
-    + Set `todStdDev` to the corrected sample standard deviation of the `todLoads`, that is, to the square root of (`todSumSqDev` / (`todCt` - 1)).
-    + Set `todVar` to the variability of `todLoads`, that is, to `todStdDev` / `todAve`.
-+ Find the average of the daily load variabilities:
-    + Set `aveTodVar` to the average of the `todVar` values.
-+ Return `aveTodVar`.
+    + `times`, `OAT`, `HVACstat`  have the same number of data points and date-times must match up 
+
++ Iterate through the data points:
+    + Get periods when RTU is on:
+        + Count when HVAC is not off, DAT < 70, and OAT <= 65 and set to a variable, `countOn`
+    + Get periods when economizer being used:
+        + Count when HVAC ventilation is on, DAT < 70, and OAT <= 65, `countEconOn`
++ Check if issue should be flagged:
+    + Calculate the percentage of when the economizer is on: `countEconOn` / `countOn`
+    + If the percentage < 0.7, flag the problem.
+        + Problem: "Under use of 'free cooling', i.e., under-economizing."
+        + Diagnostic:"More than 30 percent of the time, the economizer is not
+            taking advantage of ’free cooling’ when it is possible to do so."
+        + Recommendation: "Ask an HVAC service contractor to check the economizer
+            control sequence, unless the RTU does not have an economizer."
++ Savings:
+    + Use `area` to look up percentage due to HVAC according to CBECS.
+    + Percent due to HVAC * 0.1 * `ele_cost`
 
 
 <a name="excessiveDaylightLighting"/>
