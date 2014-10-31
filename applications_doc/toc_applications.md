@@ -19,4 +19,4 @@ These include:
 + Building diagnostics
     + Whole-building energy anomaly detection
     + Outside-air economizer fault detection and diagnostics
-    + "Sensor suitcase" diagnostic suite
+    + "[Sensor suitcase](app_sensor_suitcase "wikilink")" diagnostic suite
