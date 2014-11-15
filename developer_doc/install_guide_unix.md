@@ -17,7 +17,7 @@ This section describes how to install OpenEIS, under a Unix-like shell:
 
 Installing OpenEIS requires:
 
-+ Python 3
++ Python 3 (With python3 development package for numpy)
 + OpenEIS project files
 
 *TODO: Describe getting files, or add pointer to documentation on getting and updating the files.*
