@@ -35,7 +35,17 @@ On Linux and other Unix-like systems:
 
 On Windows:
 
-    TODO: add instructions
+Open an administrator command console:
+1. Click the Start button and type `cmd` in the run dialog.
+2. While simultaneously holding down the Control and Shift keys, press the Enter Key (Ctrl+Shift+Enter).
+3. Click the `Yes` button if the User Account Control dialog is presented.
+
+Now change `cd` to the OpenEIS working directory and execute the following commands:
+
+    > createuser --username postgres --no-createdb --no-createrole --no-superuser --no-password %USERNAME%
+    > createdb --user postgres --owner %USERNAME% openeis
+
+If the PostgreSQL commands are not found, you will need to add the full path to the commands to the PATH environment variable or to commands themselves.
 
 ## Install Django dependencies
 The following commands must be run from the OpenEIS working directory.
@@ -46,10 +56,12 @@ On Linux and other Unix-like systems:
 
 On Windows:
 
-    TODO: add instructions
+Download the Windows installer for psycopg2 from its [download site](http://www.stickpeople.com/projects/python/win-psycopg/) and save it. Make sure that the installer you download matches the PostgreSQL version downloaded in the step above. Then install the package into the virtual environment using the following command from the OpenEIS working directory, replacing PATH_TO_INSTALLER with the path to the downloaded file:
+
+    > env\Scripts\easy_install.exe PATH_TO_INSTALLER
 
 ## Configure OpenEIS
-Create and edit the file `$USER/.openeis/settings.py` to include the following:
+Create and/or edit the file `.openeis/settings.py` in the users home directory (i.e. /home/user/.openeis/settings.py or c:\Users\user\.openeis\settings.py) to include the following:
 
     from openeis.server.settings import *
     
