@@ -46,3 +46,4 @@ Documentation is grouped broadly into:
 + *TODO: Add user documentation, on GUI.*
 + Documentation on selected [building energy applications](toc_applications "wikilink") that ship with OpenEIS.
 + [Developer-oriented](toc_developer "wikilink") documentation.
++ [[Using PostgreSQL with OpenEIS]]
