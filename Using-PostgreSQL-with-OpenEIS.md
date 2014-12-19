@@ -12,7 +12,9 @@ The lack of support for multiple processes to simultaneously access a Sqlite dat
 
 # Prepare PostgreSQL for use with OpenEIS
 
-## Installing PostgreSQL
+Follow the steps below to install PostgreSQL and configure it and OpenEIS.
+
+## 1. Installing PostgreSQL
 On Debian and Ubuntu-based systems:
 
     $ sudo apt-get install postgresql
@@ -27,7 +29,7 @@ On Windows:
 
 Download and run the appropriate Windows installer from EnterpriseDB's [download site](http://www.enterprisedb.com/products-services-training/pgdownload#windows).
 
-## Create database and user
+## 2. Create database and user
 On Linux and other Unix-like systems:
 
     $ sudo -u postgres createuser --no-createdb --no-createrole --no-superuser --no-password $USER
@@ -47,7 +49,7 @@ Now change `cd` to the OpenEIS working directory and execute the following comma
 
 If the PostgreSQL commands are not found, you will need to add the full path to the commands to the PATH environment variable or to commands themselves.
 
-## Install Django dependencies
+## 3. Install Django dependencies
 The following commands must be run from the OpenEIS working directory.
 
 On Linux and other Unix-like systems:
@@ -60,7 +62,7 @@ Download the Windows installer for psycopg2 from its [download site](http://www.
 
     > env\Scripts\easy_install.exe PATH_TO_INSTALLER
 
-## Configure OpenEIS
+## 4. Configure OpenEIS
 Create and/or edit the file `.openeis/settings.py` in the users home directory (i.e. /home/user/.openeis/settings.py or c:\Users\user\.openeis\settings.py) to include the following:
 
     from openeis.server.settings import *
@@ -72,7 +74,7 @@ Create and/or edit the file `.openeis/settings.py` in the users home directory (
         }
     }
 
-## Synchronize the database
+## 5. Synchronize the database
 The following commands must be run from the OpenEIS working directory.
 
 On Linux and other Unix-like systems:
@@ -82,3 +84,6 @@ On Linux and other Unix-like systems:
 On Windows:
 
     > env\Scripts\openeis syncdb
+
+# Conclusion
+The setup above is useful for a single user using the openeis database on a shared PostgreSQL installation. If multiple users share the PostgreSQL installation, other steps must be taken, such as creating distinct databases for each user or have each user run their own instance of PostgreSQL. These are advanced configuration topics and are outside the scope of this document. For more information, please refer to the [Django](https://docs.djangoproject.com/en/1.6/) and [PostgreSQL](http://www.postgresql.org/docs/) documentation.
