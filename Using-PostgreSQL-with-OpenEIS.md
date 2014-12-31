@@ -47,7 +47,7 @@ Open an administrator command console:
 Now change (`cd`) to the OpenEIS working directory and execute the following commands:
 
     > createuser --username postgres --no-createdb --no-createrole --no-superuser --no-password %USERNAME%
-    > createdb --user postgres --owner %USERNAME% openeis
+    > createdb --username postgres --owner %USERNAME% openeis
 
 If the PostgreSQL commands are not found, you will need to add the full path to the commands to the PATH environment variable or to commands themselves.
 
