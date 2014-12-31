@@ -17,17 +17,17 @@ Follow the steps below to install PostgreSQL and configure it and OpenEIS.
 ## 1. Install PostgreSQL
 OpenEIS has been thouroghly tested against PostgreSQL 9.3, however, it will likely work against any version 9 installation.
 
-On Debian and Ubuntu-based systems:
+**On Debian and Ubuntu-based systems:**
 
     $ sudo apt-get install postgresql
 
-On Arch Linux:
+**On Arch Linux:**
 
     $ sudo pacman -S postgresql
     $ sudo systemctl start postgresql
     $ sudo systemctl enable postgresql  # to start automatically at boot
 
-On Windows:
+**On Windows:**
 
 Download and run the appropriate Windows installer from EnterpriseDB's [download site](http://www.enterprisedb.com/products-services-training/pgdownload#windows). Choose a secure password for the postgres database user and enter it when prompted during install, remembering it for use in the next step (and to use for maintenance at a later date). Also make note of the data directory.
 
@@ -51,24 +51,27 @@ to
     host    all             postgres        ::1/128                 md5
     host    all             all             ::1/128                 sspi
 
-Then save the file and restart the PostgreSQL using the following procedure:
+Finally, save the configuration file and restart PostgreSQL using the following procedure:
+
 1. Click the `Start` button or press the Windows key to open the run dialog
 2. Type `mmc.exe services.msc` in the run dialog and press the Enter key
 3. Find `postgresql` in the services list and select it
 4. Click `Restart` in the panel, toolbar, or context menu
 
 ## 2. Create database and user
-On Linux and other Unix-like systems:
+**On Linux and other Unix-like systems:**
 
     $ sudo -u postgres createuser --no-createdb --no-createrole --no-superuser $USER
     $ sudo -u postgres createdb --owner $USER openeis
 
-On Windows:
+**On Windows:**
 
 Open an administrator command console:
-1. Click the Start button and type `cmd` in the run dialog.
-2. While simultaneously holding down the Control and Shift keys, press the Enter Key (Ctrl+Shift+Enter).
-3. Click the `Yes` button if the User Account Control dialog is presented.
+
+1. Click the `Start` button or press the Windows key to open the run dialog
+2. Type `cmd.exe` in the run dialog
+3. While simultaneously holding down the Control and Shift keys, press the Enter Key (Ctrl+Shift+Enter).
+4. Click the `Yes` button if the User Account Control dialog is presented.
 
 Now change (`cd`) to the OpenEIS working directory and execute the following commands, entering the password used in the previous step when prompted:
 
@@ -80,11 +83,11 @@ If the PostgreSQL commands are not found, you will need to add the full path of 
 ## 3. Install Django dependencies
 The following commands must be run from the OpenEIS working directory.
 
-On Linux and other Unix-like systems:
+**On Linux and other Unix-like systems:**
 
     $ env/bin/pip install psycopg2
 
-On Windows:
+**On Windows:**
 
 Download the Windows installer for psycopg2 from its [download site](http://www.stickpeople.com/projects/python/win-psycopg/) and save it. Make sure that the installer you download matches the PostgreSQL version downloaded in step one above. Then install the package into the virtual environment using the following command from the OpenEIS working directory, replacing PATH_TO_INSTALLER with the path to the downloaded file:
 
@@ -103,18 +106,21 @@ Create and/or edit the file `.openeis/settings.py` in the users home directory (
         }
     }
 
-On Windows only, remove the first comment marker before `'HOST'` key. If your OpenEIS instance was installed using the OpenEIS Windows installer, the first import line will need to be changed to:
+**On Windows Only:**
+Remove the first comment marker before the `'HOST'` key.
+
+If your OpenEIS instance was installed using the OpenEIS Windows installer, the first import line must be changed to:
 
     from openeis.local.settings import *
 
 ## 5. Synchronize the database
 The following commands must be run from the OpenEIS working directory.
 
-On Linux and other Unix-like systems:
+**On Linux and other Unix-like systems:**
 
     $ env/bin/openeis syncdb
 
-On Windows:
+**On Windows:**
 
     > env\Scripts\openeis.exe syncdb
 
