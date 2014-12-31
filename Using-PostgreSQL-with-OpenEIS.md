@@ -31,7 +31,7 @@ OpenEIS has been thouroghly tested against PostgreSQL 9.3, however, it will like
 
 Download and run the appropriate Windows installer from EnterpriseDB's [download site](http://www.enterprisedb.com/products-services-training/pgdownload#windows). Choose a secure password for the postgres database user and enter it when prompted during install, remembering it for use in the next step (and to use for maintenance at a later date). Also make note of the data directory.
 
-Next, the database configuration file `pg_hba.conf` must be modified to allow SSPI authentication. This file is found in the data directory created on install, typically `C:\Program Files\PostgreSQL\VERSION\data` where `VERSION` is PostgreSQL's numeric version (i.e. 9.4). Open `pg_hba.conf` with a text editor, scroll to the bottom of the file, and change these lines:
+Next, the database configuration file `pg_hba.conf` must be modified to allow SSPI authentication. This file is found in the data directory created on install, typically `C:\Program Files\PostgreSQL\VERSION\data` where `VERSION` is PostgreSQL's numeric version (i.e. 9.3). Open `pg_hba.conf` with a text editor, scroll to the bottom of the file, and change these lines:
 
     # TYPE  DATABASE        USER            ADDRESS                 METHOD
     
@@ -53,10 +53,10 @@ to
 
 Finally, save the configuration file and restart PostgreSQL using the following procedure:
 
-1. Click the `Start` button or press the Windows key to open the run dialog
-2. Type `mmc.exe services.msc` in the run dialog and press the Enter key
-3. Find `postgresql` in the services list and select it
-4. Click `Restart` in the panel, toolbar, or context menu
+1. Click *Start* or press the *Windows* key to open the run dialog
+2. Type `mmc.exe services.msc` in the run dialog and press the *Enter* key
+3. Find *postgresql* (or similar entry) in the services list and select it
+4. Click *Restart* in the panel, toolbar, or context menu
 
 ## 2. Create database and user
 **On Linux and other Unix-like systems:**
@@ -68,17 +68,17 @@ Finally, save the configuration file and restart PostgreSQL using the following 
 
 Open an administrator command console:
 
-1. Click the `Start` button or press the Windows key to open the run dialog
+1. Click *Start* or press the *Windows* key to open the run dialog
 2. Type `cmd.exe` in the run dialog
-3. While simultaneously holding down the Control and Shift keys, press the Enter Key (Ctrl+Shift+Enter).
-4. Click the `Yes` button if the User Account Control dialog is presented.
+3. While simultaneously holding down the *Control* and *Shift* keys, press the *Enter* Key (*Ctrl+Shift+Enter*).
+4. Click the *Yes* button if the User Account Control dialog is presented.
 
 Now change (`cd`) to the OpenEIS working directory and execute the following commands, entering the password used in the previous step when prompted:
 
     > createuser.exe --username postgres --no-createdb --no-createrole --no-superuser %USERNAME%
     > createdb.exe --username postgres --owner %USERNAME% openeis
 
-If the PostgreSQL commands are not found, you will need to add the full path of the PostgreSQL `bin` directory to the PATH environment variable or prefix the commands with their full paths. The `bin` directory is typically found in `C:\Program Files\PostgreSQL\VERSION\bin` where VERSION is the numeric version of PostgreSQL you installed (i.e. 9.4).
+If the PostgreSQL commands are not found, you will need to add the full path of the PostgreSQL `bin` directory to the PATH environment variable or prefix the commands with their full paths. The `bin` directory is typically found at `C:\Program Files\PostgreSQL\VERSION\bin` where VERSION PostgreSQL's numeric version (i.e. 9.3).
 
 ## 3. Install Django dependencies
 The following commands must be run from the OpenEIS working directory.
@@ -89,12 +89,12 @@ The following commands must be run from the OpenEIS working directory.
 
 **On Windows:**
 
-Download the Windows installer for psycopg2 from its [download site](http://www.stickpeople.com/projects/python/win-psycopg/) and save it. Make sure that the installer you download matches the PostgreSQL version downloaded in step one above. Then install the package into the virtual environment using the following command from the OpenEIS working directory, replacing PATH_TO_INSTALLER with the path to the downloaded file:
+Download the Windows installer for psycopg2 from its [download site](http://www.stickpeople.com/projects/python/win-psycopg/) and save it. Make sure that the installer you download matches the PostgreSQL version downloaded in step one above. Then install the package into the virtual environment using the following command from the OpenEIS working directory, replacing `PATH_TO_INSTALLER` with the path to the downloaded file:
 
     > env\Scripts\easy_install.exe PATH_TO_INSTALLER
 
 ## 4. Configure OpenEIS
-Create and/or edit the file `.openeis/settings.py` in the users home directory (i.e. /home/user/.openeis/settings.py or C:\Users\user\.openeis\settings.py) to include the following:
+Create and/or edit the file `.openeis/settings.py` in the users home directory (i.e. /home/user/.openeis/settings.py or C:\Users\user\.openeis\settings.py) or in the OpenEIS working directory to include the following:
 
     from openeis.server.settings import *
     
