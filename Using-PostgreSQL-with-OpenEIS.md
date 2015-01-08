@@ -12,7 +12,7 @@ The lack of support for multiple processes to simultaneously access a Sqlite dat
 
 # Prepare PostgreSQL for use with OpenEIS
 
-Follow the steps below to install PostgreSQL and configure it and OpenEIS.
+Follow the steps below to install PostgreSQL and configure it and OpenEIS. This guide assumes that OpenEIS is already installed in on the system either via cloning and bootstrapping or via an installer. The root of the install location is referred to in this document as the "OpenEIS working directory."
 
 ## 1. Install PostgreSQL
 OpenEIS has been thouroghly tested against PostgreSQL 9.3, however, it will likely work against any version 9 installation.
